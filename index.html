@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vuelta rápida: simulador F1</title>
+<meta name="claude:search" content="Juego de carreras 3D de Fórmula 1 en primera persona. Se conduce desde el cockpit, con volante, Halo y circuito, esquivando rivales. Se maneja con teclado o botones táctiles.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font:16px system-ui,sans-serif;touch-action:none;user-select:none}
+canvas{display:block}
+#info{position:fixed;left:12px;top:calc(10px + env(safe-area-inset-top,0px));background:#000a;padding:8px 12px;border-radius:6px}
+.b{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;border:2px solid #fff8;background:#0007;color:#fff;font-size:24px}
+#info{left:50%;transform:translateX(-50%);top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));font-size:13px;white-space:nowrap}
+#tabla,#panel{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));background:#000b;border-radius:6px;padding:6px 8px;font-size:12px;font-variant-numeric:tabular-nums}
+#tabla{left:8px;border-spacing:6px 0}#panel{right:8px;line-height:1.6}#panel b{font-size:20px}.yo{background:#ffd000;color:#000}.on{color:#3f8}
+#luces{position:fixed;top:22%;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#000c;padding:10px;border-radius:8px}
+#luces i{width:28px;height:28px;border-radius:50%;background:#300}#luces i.on{background:#f10;box-shadow:0 0 18px #f10}#luces[hidden]{display:none}
+@media(max-width:700px){#tabla{font-size:10px}#tabla td:nth-child(3){display:none}#panel{font-size:10px}}
+#abrir{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));z-index:2}
+#menu{position:fixed;inset:0;z-index:3;background:#000b;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
+#menu[hidden]{display:none}#menu button,#abrir{font:16px system-ui;padding:10px 18px;border-radius:6px;border:1px solid #fff8;background:#15161a;color:#fff}#menu button{width:220px}
+#info{top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;white-space:normal;text-align:center;width:max-content;max-width:40vw}
+</style></head><body>
+<table id="tabla"></table><div id="panel"></div><div id="luces"><i></i><i></i><i></i><i></i><i></i></div>
+<button id="abrir">Pausa</button>
+<div id="menu" hidden><h2>Juego en pausa</h2><button id="seguir">Continuar</button><button id="reiniciar">Reiniciar carrera</button><button id="sonido">Silenciar</button><button id="reflejos">Reflejos sí/no</button></div>
+<div id="info">Flechas o WASD para conducir. R quita o pone reflejos. Enter reinicia.</div>
+<button class="b" id="l" style="left:12px">◀</button><button class="b" id="r" style="left:86px">▶</button>
+<button class="b" id="s" style="right:158px;font-size:14px">DRS</button>
+<button class="b" id="d" style="right:86px">▼</button><button class="b" id="u" style="right:12px">▲</button>
+<div id="error" hidden style="position:fixed;inset:auto 8px 8px;z-index:9;background:#900;padding:10px"></div>
+<script>addEventListener('error',e=>{const d=document.getElementById('error');d.hidden=false;d.textContent='Error del juego: '+(e.message||'no se pudo cargar un archivo')},true)</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/GammaCorrectionShader.js"></script>
+<script src="lib/SSRShader.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="lib/SSRPass.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/carrera.js"></script>
+<script src="js/juego.js"></script>
+<script src="js/pausa.js"></script></body></html>

@@ -1,0 +1,10 @@
+Vuelta rápida: simulador F1
+
+Abrir: descomprime todo y abre index.html en Google Chrome.
+GitHub Pages: sube el CONTENIDO de esta carpeta (index.html, js, lib) a la raíz
+del repositorio y activa Pages en Settings > Pages > Deploy from a branch.
+
+Controles: flechas o WASD, Espacio (DRS), Esc o P (pausa), M (sonido),
+R (reflejos), Enter (reiniciar).
+
+Three.js 0.147.0 va incluido en lib/ (licencia MIT, ver lib/LICENSE).
